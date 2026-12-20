@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "glawks",
   "description": "Diagnostic for the custom weapon prototype. Read-only: logs what the twelve candidate spare item ids hold on each level and anything in play that touches them. Changes nothing in the game.",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "api": "1.42",
   "multiplayer": "solo",
   "games": { "rac2": ["ntsc", "pal", "ntsc2"] },

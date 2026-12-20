@@ -22,5 +22,5 @@ Both fetch the OpenRAC mod SDK that `sdk.lock` pins into `.sdk/` and write
 
 ## Licence
 
-This repository is GPL-3.0 (LICENSE). The probe and the scans were first published under MIT in
-the framework repository, and the probe's manifest still says MIT; that grant still covers them.
+GPL-3.0 (LICENSE). The probe and the scans were first published under MIT in the framework
+repository; copies taken from there before 20 Dec 2026 keep that licence.
