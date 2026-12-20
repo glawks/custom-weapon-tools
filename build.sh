@@ -1,0 +1,19 @@
+#!/bin/sh
+# Builds and packages the tools on Linux or macOS (build.cmd on Windows):
+# dist/openrac-weapons-id-probe-<version>-<platform>.zip. Needs Python 3, CMake 3.20+ and a C++17 compiler.
+#   ./build.sh          build, package
+#   ./build.sh clean    the same from a fresh build folder
+set -e
+cd "$(dirname "$0")"
+[ "$1" = clean ] && rm -rf build
+SDK=$(python3 tools/fetch_sdk.py)
+echo "SDK: $SDK"
+if command -v ninja >/dev/null 2>&1; then
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+else
+  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+fi
+cmake --build build
+python3 "$SDK/tools/package_mod.py" build/package/orw_id_probe -o dist
+echo
+echo "Done: the archive is in dist/. In the OpenRAC launcher: Mods, Add a mod, and choose it."
